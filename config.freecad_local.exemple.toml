@@ -1,0 +1,7 @@
+# Copiez cette section dans votre config.toml Codex.
+# Remplacez les deux chemins par les chemins absolus de votre PC.
+[mcp_servers.freecad_local]
+command = 'C:\Python315\python.exe'
+args = ['C:\Users\VOTRE_COMPTE\AppData\Roaming\FreeCAD\v1-1\Mod\AIMechanicalEngineer\freecad_mcp_bridge.py']
+startup_timeout_sec = 15
+tool_timeout_sec = 130
