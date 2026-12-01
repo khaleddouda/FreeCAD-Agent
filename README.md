@@ -14,14 +14,15 @@ Sign in again with your ChatGPT account. Check that the Node.js directory and yo
 Official Codex CLI documentation
 3. Update the two MCP paths
 Open %USERPROFILE%\.codex\config.toml, or %CODEX_HOME%\config.toml if CODEX_HOME is set. Copy the configuration block from config.freecad_local.exemple.toml into this file. If the [mcp_servers.freecad_local] block already exists, update it in place.
-- Set command to the absolute path to the python.exe you installed for the bridge. On the reference machine, this path is C:\Python315\python.exe.
+- Set command to the absolute path to the python.exe you installed for the bridge.
 - Set args to contain the absolute path to freecad_mcp_bridge.py on the new PC. Replace VOTRE_COMPTE with your account name and adjust the folder path if necessary. To get the path in PowerShell, run the following command. Paste the resulting path into the TOML file, keeping the single quotes around it.
 Join-Path $env:APPDATA 'FreeCAD\v1-1\Mod\AIMechanicalEngineer\freecad_mcp_bridge.py'
 Run codex.cmd mcp list and check that freecad_local appears. This confirms that Codex can see the saved configuration. The test in the next section checks the connection to FreeCAD.
 
 Official MCP documentation
-4. Test in read-only mode
+
 1. Launch FreeCAD and select the AI Mechanical Engineer workbench. Keep FreeCAD open. The workbench creates its own connection.json in %APPDATA%\FreeCAD\AI_Mechanical_Engineer. Leave the old connection files and credentials on the source machine.
 2. Click Check connection (Vérifier la connexion) to verify Codex authentication. Open a FreeCAD document and leave Allow document changes (Autoriser les modifications du document) unchecked.
 3. Send this prompt: “Use freecad_local to report the name of the active document and the number of objects it contains.” Check that the result matches the open document.
-If the workbench is missing, check the path to InitGui.py and restart FreeCAD. If FreeCAD cannot find Codex, run Get-Command codex.cmd and Get-Command node.exe in PowerShell, then restart FreeCAD. If the bridge does not respond, check both paths in the TOML file and start a new Codex session from the active workbench.
+If the workbench is missing, check the path to InitGui.py and restart FreeCAD. If FreeCAD cannot find Codex, run Get-Command codex.cmd and Get-Command node.exe in PowerShell, then restart FreeCAD. If the bridge does not respond, check both paths in the TOML file and start a new Codex session from the active workbench.*
+4. Test in read-only mode
