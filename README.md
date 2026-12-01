@@ -5,6 +5,7 @@ To reproduce the reference setup, install FreeCAD 1.1.4 (revision 4fd3bf320), Co
 %APPDATA%\FreeCAD\v1-1\Mod\AIMechanicalEngineer\InitGui.py
 
 2. Install Python and Codex
+
 Install the version of Python that will run the MCP bridge and note the absolute path to its python.exe. The bridge uses the Python standard library. If you are reproducing the npm-based installation, install Node.js with npm, then open a new PowerShell session.
 
 npm.cmd install -g @openai/codex@0.166.0
@@ -19,6 +20,7 @@ Sign in again with your ChatGPT account. Check that the Node.js directory and yo
 
 
 3. Update the two MCP paths
+
 Open %USERPROFILE%\.codex\config.toml, or %CODEX_HOME%\config.toml if CODEX_HOME is set. Copy the configuration block from config.freecad_local.exemple.toml into this file. If the [mcp_servers.freecad_local] block already exists, update it in place.
 - Set command to the absolute path to the python.exe you installed for the bridge.
 - Set args to contain the absolute path to freecad_mcp_bridge.py on the new PC. Replace VOTRE_COMPTE with your account name and adjust the folder path if necessary. To get the path in PowerShell, run the following command. Paste the resulting path into the TOML file, keeping the single quotes around it.
