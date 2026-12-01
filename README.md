@@ -5,13 +5,18 @@ Install FreeCAD and launch it once. Close FreeCAD, extract the ZIP archive, and 
 %APPDATA%\FreeCAD\v1-1\Mod\AIMechanicalEngineer\InitGui.py
 2. Install Python and Codex
 Install the version of Python that will run the MCP bridge and note the absolute path to its python.exe. The bridge uses the Python standard library. If you are reproducing the npm-based installation, install Node.js with npm, then open a new PowerShell session.
+
 npm.cmd install -g @openai/codex@0.166.0
+
 codex.cmd --version
+
 codex.cmd login
+
 codex.cmd login status
+
 Sign in again with your ChatGPT account. Check that the Node.js directory and your user account’s npm directory are both in the PATH that FreeCAD can access.
 
-Official Codex CLI documentation
+
 3. Update the two MCP paths
 Open %USERPROFILE%\.codex\config.toml, or %CODEX_HOME%\config.toml if CODEX_HOME is set. Copy the configuration block from config.freecad_local.exemple.toml into this file. If the [mcp_servers.freecad_local] block already exists, update it in place.
 - Set command to the absolute path to the python.exe you installed for the bridge.
@@ -19,7 +24,7 @@ Open %USERPROFILE%\.codex\config.toml, or %CODEX_HOME%\config.toml if CODEX_HOME
 Join-Path $env:APPDATA 'FreeCAD\v1-1\Mod\AIMechanicalEngineer\freecad_mcp_bridge.py'
 Run codex.cmd mcp list and check that freecad_local appears. This confirms that Codex can see the saved configuration. The test in the next section checks the connection to FreeCAD.
 
-Official MCP documentation
+
 
 1. Launch FreeCAD and select the AI Mechanical Engineer workbench. Keep FreeCAD open. The workbench creates its own connection.json in %APPDATA%\FreeCAD\AI_Mechanical_Engineer. Leave the old connection files and credentials on the source machine.
 2. Click Check connection (Vérifier la connexion) to verify Codex authentication. Open a FreeCAD document and leave Allow document changes (Autoriser les modifications du document) unchecked.
