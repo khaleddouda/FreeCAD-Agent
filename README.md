@@ -1,5 +1,5 @@
 # FreeCAD-Agent
-To reproduce the reference setup, use FreeCAD 1.1.4 (revision 4fd3bf320), Codex CLI 0.166.0, and Python 3.15.2 for the bridge. The workbench uses Python 3.11.14, which is bundled with this FreeCAD build. The npm-based installation on the reference machine uses Node.js 26.13.0 and npm 11.20.0. These are the versions used on the reference machine.
+To reproduce the reference setup, use FreeCAD 1.1.4 (revision 4fd3bf320), Codex CLI 0.166.0, and Python 3.15.2 for the bridge. The workbench uses Python 3.11.14, which is bundled with this FreeCAD build. 
 1. Copy the module
 Install FreeCAD and launch it once. Close FreeCAD, extract the ZIP archive, and copy the entire AIMechanicalEngineer folder into %APPDATA%\FreeCAD\v1-1\Mod\. Create the Mod folder if necessary. Check that InitGui.py is at the following path, with no second AIMechanicalEngineer folder nested inside the first.
 %APPDATA%\FreeCAD\v1-1\Mod\AIMechanicalEngineer\InitGui.py
