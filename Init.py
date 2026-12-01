@@ -1,1 +1,0 @@
-# FreeCAD module initialization
